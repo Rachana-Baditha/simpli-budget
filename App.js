@@ -19,7 +19,7 @@ export default function App() {
     return (
       <SafeAreaProvider>
         <SafeAreaView style={styles.app}>
-          <Text>{spenditure} / {TOTAL_BUDGET}</Text>
+          <Text>{spenditure} / {TOTAL_BUDGET}</Text> {/* TODO: Move to separate component */}
           <BudgetInput allTransactions={allTransactions} setAllTransactions={setAllTransactions}/>
           <TransactionList allTransactions={allTransactions} setAllTransactions={setAllTransactions}/>
         </SafeAreaView>

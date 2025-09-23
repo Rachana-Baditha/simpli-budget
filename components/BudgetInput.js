@@ -27,7 +27,7 @@ export default function BudgetInput({
 
     return {
       spend: Number(spend),
-      reason: reason ? capitalizePhrase(reason) : "",
+      reason: reason ? capitalizePhrase(reason) : "Default",
       id: Math.random(),
       split: 1,
       currency: defaultCurrency,

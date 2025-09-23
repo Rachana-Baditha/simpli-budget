@@ -7,6 +7,7 @@ import {
   Button,
   FlatList,
 } from "react-native";
+import TransactionEntry from "./TransactionEntry";
 
 export default function TransactionList({
   allTransactions,
@@ -18,52 +19,24 @@ export default function TransactionList({
     console.log(allTransactions);
   }
 
-  function handleSplit(item) {
-    setAllTransactions(
-      allTransactions.map((val) =>
-        val !== item ? val : { ...item, split: item.split == 1 ? 0.5 : 1 }
-      )
-    );
-  }
-
-  function handleDelete(item) {
-    setAllTransactions(allTransactions.filter((val) => val !== item));
-  }
-
-  function handleConvert(item) {
-    setAllTransactions(
-      allTransactions.map((val) =>
-        val !== item
-          ? val
-          : {
-              ...item,
-              currency:
-                item.currency == FOREIGN_CURRENCY
-                  ? BASE_CURRENCY
-                  : FOREIGN_CURRENCY,
-            }
-      )
-    );
-  }
-
-  const TransactionEntry = ({ item }) => (
-    <View style={styles.transaction_entry}>
-      <View style={styles.transaction_info}>
-        <Text style={styles.reason}>{item.reason}</Text>
-        <Text style={styles.spend}>{item.spend + " " + item.currency}</Text>
-      </View>
-      <View style={styles.entry_buttons}>
-        <Button title={"del"} onPress={() => handleDelete(item)} />
-        <Button
-          title={
-            item.currency == BASE_CURRENCY ? FOREIGN_CURRENCY : BASE_CURRENCY
-          }
-          onPress={() => handleConvert(item)}
-        />
-        <Button title={"x" + item.split} onPress={() => handleSplit(item)} />
-      </View>
-    </View>
-  );
+  // const TransactionEntry = ({ item }) => (
+  //   <View style={styles.transaction_entry}>
+  //     <View style={styles.transaction_info}>
+  //       <Text style={styles.reason}>{item.reason}</Text>
+  //       <Text style={styles.spend}>{item.spend + " " + item.currency}</Text>
+  //     </View>
+  //     <View style={styles.entry_buttons}>
+  //       <Button title={"del"} onPress={() => handleDelete(item)} />
+  //       <Button
+  //         title={
+  //           item.currency == BASE_CURRENCY ? FOREIGN_CURRENCY : BASE_CURRENCY
+  //         }
+  //         onPress={() => handleConvert(item)}
+  //       />
+  //       <Button title={"x" + item.split} onPress={() => handleSplit(item)} />
+  //     </View>
+  //   </View>
+  // );
 
   return (
     <View style={styles.container}>
@@ -74,7 +47,15 @@ export default function TransactionList({
       />
       <FlatList
         data={allTransactions}
-        renderItem={({ item }) => <TransactionEntry item={item} />}
+        renderItem={({ item }) => (
+          <TransactionEntry
+            item={item}
+            BASE_CURRENCY={BASE_CURRENCY}
+            FOREIGN_CURRENCY={FOREIGN_CURRENCY}
+            allTransactions={allTransactions}
+            setAllTransactions={setAllTransactions}
+          />
+        )}
         keyExtractor={(item) => item.id}
       />
     </View>

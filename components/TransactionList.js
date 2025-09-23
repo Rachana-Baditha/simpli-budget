@@ -11,9 +11,12 @@ export default function TransactionList({allTransactions, setAllTransactions}) {
         setAllTransactions(allTransactions.map(val => val !== item ? val : {...item, "split": item.split == 1 ? 0.5 : 1}))
     }
 
-    const Item = ({item}) => (
-        <View style={styles.item}>
-            <Text>{item.spend + " " + item.reason}</Text>
+    const TransactionEntry = ({item}) => (
+        <View style={styles.transaction_entry}>
+          <View style={styles.transaction_info}> 
+            <Text>{item.reason}</Text>
+            <Text>{item.spend}</Text>
+          </View>
             <Button 
                 title={"x" + item.split}
                 onPress={() => handleSplit(item)}
@@ -23,7 +26,6 @@ export default function TransactionList({allTransactions, setAllTransactions}) {
 
     return(
         <View style={styles.app}>
-            <Text></Text>
             <Button
                 onPress={() => printTransactions()}
                 title="Check Transactions"
@@ -31,7 +33,7 @@ export default function TransactionList({allTransactions, setAllTransactions}) {
             />
             <FlatList
                 data={allTransactions}
-                renderItem={({item}) => <Item item={item}/>}
+                renderItem={({item}) => <TransactionEntry item={item}/>}
                 keyExtractor={item => item.id}
             />
         </View>
@@ -49,13 +51,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  item: {
-    backgroundColor: '#f9c2ff',
-    padding: 20,
-    marginVertical: 8,
-    marginHorizontal: 16,
+  transaction_entry: {
+    // backgroundColor: '#f9c2ff',
+    // padding: 20,
+    // marginVertical: 8,
+    // marginHorizontal: 16,
+    borderWidth: 1,
+    flex: 1,
+    flexDirection: 'row',
+    width: '300'
   },
-  title: {
-    fontSize: 32,
+  transaction_info: {
+    // flex: 1,
+    flexDirection: 'row',
+    justifyContent: "space-between"
   },
 });

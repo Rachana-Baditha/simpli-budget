@@ -4,6 +4,7 @@ import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 import React, {useState, useEffect} from 'react';
 import BudgetInput from './components/BudgetInput';
 import TransactionList from './components/TransactionList';
+import Header from './components/Header';
 
 export default function App() {
 
@@ -19,7 +20,9 @@ export default function App() {
     return (
       <SafeAreaProvider>
         <SafeAreaView style={styles.app}>
-          <Text>{spenditure} / {TOTAL_BUDGET}</Text> {/* TODO: Move to separate component */}
+          <Header/>
+          {/* <View style={{flex: 1, backgroundColor: 'powderblue'}} /> */}
+          <Text>{spenditure} / {TOTAL_BUDGET}</Text> 
           <BudgetInput allTransactions={allTransactions} setAllTransactions={setAllTransactions}/>
           <TransactionList allTransactions={allTransactions} setAllTransactions={setAllTransactions}/>
         </SafeAreaView>
@@ -36,16 +39,11 @@ const styles = StyleSheet.create({
   },
   app: {
     alignItems: 'center',
-    // justifyContent: 'center',
-  },
-  header: {
-    flexDirection: 'row',
-    alignContent: 'space-evenly'
-  },
-  input: {
-    height: 40,
-    margin: 12,
+    width: '100%',
     borderWidth: 1,
-    padding: 10,
+    margin: '10',
+    backgroundColor: '#fff',
+    // backgroundColor: '#b23f3fff',
+    // justifyContent: 'center',
   },
 });

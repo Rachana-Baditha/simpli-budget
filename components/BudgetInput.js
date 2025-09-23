@@ -7,6 +7,12 @@ export default function BudgetInput({allTransactions, setAllTransactions}){
     const REGEX = /^(\d+)\s?(?:(?:for|at|on)\s*(.*))?$/g
     const INPUT_CHECK = REGEX.exec(userInput)
 
+    function capitalizePhrase(phrase){
+
+        return phrase.split(" ").map( word => word[0].toUpperCase() + word.slice(1,word.length)).join(" ")
+
+    }
+
     function splitInput(){
 
         let spend = 0
@@ -20,7 +26,7 @@ export default function BudgetInput({allTransactions, setAllTransactions}){
             console.log("Regex Failed")
         }
         
-        return {"spend": Number(spend), "reason": reason || "", "id": Math.random(), "split": 1} 
+        return {"spend": Number(spend), "reason": reason ? capitalizePhrase(reason) : "", "id": Math.random(), "split": 1} 
 
     }
 
@@ -38,30 +44,51 @@ export default function BudgetInput({allTransactions, setAllTransactions}){
     }
 
     return(
-        <View>
+        <View style={styles.budget_container}>
             <TextInput
                 style={styles.input}
                 onChangeText={setUserInput}
                 value={userInput}
                 placeholder="Spent for Reason"
-                keyboardType="numeric"
+                onSubmitEditing={() => handleSubmit()}
                 />
+            <View style={{...styles.button, backgroundColor: INPUT_CHECK == undefined ? '#a3a3a3ff' : '#9f5b5bff'}}>
             <Button
                 onPress={() => handleSubmit()}
-                title="Submit"
+                title=">"
                 accessibilityLabel="Submit Value"
                 disabled={INPUT_CHECK == undefined}
                 blurOnSubmit={true}
+                color="#fff"
+                style={styles.button}
                 />
+            </View>
         </View>
     )
 }
 
 const styles = StyleSheet.create({
   input: {
-    height: 40,
+    width: 120,
     margin: 12,
-    borderWidth: 1,
-    padding: 10,
+    color: '#433838ff'
+    // padding: 10,
   },
+  budget_container: {
+    borderWidth: 2,
+    flexDirection: 'row',
+    // height: 40
+    padding: 5,
+    paddingHorizontal: 7,
+    alignItems:"center",
+    borderRadius: 30,
+    borderColor: '#cfcfcfff'
+
+  },
+  button: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    fontSize: 22,
+  }
 });
